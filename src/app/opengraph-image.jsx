@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Prakash Ramavath | Full-Stack & AI Systems Developer"
+export const alt = "Prakash Ramavath | Agentic AI & Full-Stack Developer"
 export const size = {
   width: 1200,
   height: 630,
@@ -71,7 +71,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Full-Stack Developer building production AI platforms, AST-aware code intelligence, and multi-tenant RAG systems.
+            Full-Stack Developer & Agentic AI builder — 8 production-grade projects spanning autonomous multi-agent systems and full-stack AI platforms.
           </div>
         </div>
 
@@ -85,7 +85,7 @@ export default async function Image() {
             paddingTop: "32px",
           }}
         >
-          {["Next.js", "FastAPI", "Python", "pgvector", "Tree-sitter", "Docker"].map((tech) => (
+          {["LangGraph", "MCP", "FastAPI", "Next.js", "Docker", "PostgreSQL"].map((tech) => (
             <div
               key={tech}
               style={{
