@@ -1,11 +1,11 @@
-import { ImageResponse } from "next/og"
+import { ImageResponse } from "next/og";
 
-export const alt = "Prakash Ramavath | Agentic AI & Full-Stack Developer"
+export const alt = "Prakash Ramavath | Software & Agentic AI Engineer";
 export const size = {
   width: 1200,
   height: 630,
-}
-export const contentType = "image/png"
+};
+export const contentType = "image/png";
 
 export default async function Image() {
   return new ImageResponse(
@@ -16,49 +16,64 @@ export default async function Image() {
           width: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#030712",
-          backgroundImage: "radial-gradient(circle at 25px 25px, #1f2937 2%, transparent 0%), radial-gradient(circle at 75px 75px, #111827 2%, transparent 0%)",
-          backgroundSize: "100px 100px",
-          padding: "80px",
+          backgroundColor: "#09090B",
+          padding: "72px",
           fontFamily: "sans-serif",
-          color: "#f9fafb",
+          color: "#FAFAFA",
+          border: "1px solid #27272A",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            width: "100%",
+          }}
+        >
           <div
             style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
               padding: "8px 16px",
-              backgroundColor: "rgba(99, 102, 241, 0.15)",
-              border: "1px solid rgba(99, 102, 241, 0.4)",
+              backgroundColor: "#111113",
+              border: "1px solid #27272A",
               borderRadius: "9999px",
-              color: "#818cf8",
-              fontSize: "18px",
-              fontWeight: 600,
-              letterSpacing: "0.05em",
+              fontSize: "16px",
+              color: "#A1A1AA",
             }}
           >
-            AVAILABLE FOR SWE INTERNSHIPS
+            <div
+              style={{
+                width: "8px",
+                height: "8px",
+                borderRadius: "9999px",
+                backgroundColor: "#22C55E",
+              }}
+            />
+            OPEN TO INTERNSHIPS &amp; ENGINEERING OPPORTUNITIES
           </div>
           <div
             style={{
-              color: "#9ca3af",
               fontSize: "18px",
+              fontWeight: 700,
+              color: "#818CF8",
             }}
           >
-            • 3rd-Year CS Student
+            arjun-prakash.vercel.app
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "72px",
-              fontWeight: 800,
+              fontSize: "68px",
+              fontWeight: 700,
               letterSpacing: "-0.03em",
-              color: "#ffffff",
-              display: "flex",
+              lineHeight: 1.05,
+              color: "#FAFAFA",
             }}
           >
             Prakash Ramavath
@@ -66,12 +81,12 @@ export default async function Image() {
           <div
             style={{
               fontSize: "28px",
-              color: "#94a3b8",
-              maxWidth: "900px",
+              color: "#A1A1AA",
+              maxWidth: "960px",
               lineHeight: 1.4,
             }}
           >
-            Full-Stack Developer & Agentic AI builder — 8 production-grade projects spanning autonomous multi-agent systems and full-stack AI platforms.
+            Software &amp; Agentic AI Engineer · B.Tech CSE (AI &amp; ML), Polaris School of Technology
           </div>
         </div>
 
@@ -81,21 +96,21 @@ export default async function Image() {
             alignItems: "center",
             gap: "12px",
             width: "100%",
-            borderTop: "1px solid #1f2937",
-            paddingTop: "32px",
+            borderTop: "1px solid #27272A",
+            paddingTop: "28px",
           }}
         >
           {["LangGraph", "MCP", "FastAPI", "Next.js", "Docker", "PostgreSQL"].map((tech) => (
             <div
               key={tech}
               style={{
-                padding: "8px 18px",
-                backgroundColor: "#111827",
-                border: "1px solid #374151",
-                borderRadius: "10px",
-                color: "#d1d5db",
-                fontSize: "18px",
-                fontWeight: 600,
+                padding: "8px 16px",
+                backgroundColor: "#111113",
+                border: "1px solid #27272A",
+                borderRadius: "8px",
+                color: "#FAFAFA",
+                fontSize: "16px",
+                fontWeight: 500,
               }}
             >
               {tech}
@@ -104,8 +119,6 @@ export default async function Image() {
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
-  )
+    { ...size }
+  );
 }
