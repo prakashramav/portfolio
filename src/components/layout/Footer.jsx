@@ -6,63 +6,51 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8">
+    <footer className="border-t border-border bg-surface/60">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-surface font-mono text-xs font-semibold text-accent">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-accent-border bg-accent-soft font-heading text-xs font-bold text-accent">
                 {profile.monogram}
               </span>
-              <span className="text-sm font-semibold text-foreground">
+              <span className="font-heading text-sm font-semibold text-foreground">
                 {profile.fullName}
               </span>
             </div>
-            <p className="text-xs text-secondary-text">
+            <p className="text-xs text-secondary-text sm:text-sm">
               {profile.educationLine}
             </p>
           </div>
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-secondary-text"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary-text"
           >
-            <Link href="/" className="transition-colors hover:text-foreground">
-              Home
+            <Link href="/#projects" className="transition-colors hover:text-accent">
+              Projects
             </Link>
-            <Link
-              href="/projects"
-              className="transition-colors hover:text-foreground"
-            >
+            <Link href="/projects" className="transition-colors hover:text-accent">
               All Projects
             </Link>
-            <Link
-              href="/resume"
-              className="transition-colors hover:text-foreground"
-            >
-              Resume
-            </Link>
-            <Link
-              href="/#about"
-              className="transition-colors hover:text-foreground"
-            >
+            <Link href="/#about" className="transition-colors hover:text-accent">
               About
             </Link>
-            <Link
-              href="/#contact"
-              className="transition-colors hover:text-foreground"
-            >
+            <Link href="/#contact" className="transition-colors hover:text-accent">
               Contact
+            </Link>
+            <Link href="/resume" className="transition-colors hover:text-accent">
+              Résumé
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={profile.socials.github.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-secondary-text transition-colors hover:border-accent/40 hover:text-foreground"
+              aria-label="GitHub profile"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-secondary-text transition-colors hover:border-accent-border hover:text-accent"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -70,8 +58,8 @@ export default function Footer() {
               href={profile.socials.linkedin.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-secondary-text transition-colors hover:border-accent/40 hover:text-foreground"
+              aria-label="LinkedIn profile"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-secondary-text transition-colors hover:border-accent-border hover:text-accent"
             >
               <Linkedin className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -79,15 +67,15 @@ export default function Footer() {
               href={profile.socials.leetcode.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LeetCode"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-secondary-text transition-colors hover:border-accent/40 hover:text-foreground"
+              aria-label="LeetCode profile"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-secondary-text transition-colors hover:border-accent-border hover:text-accent"
             >
               <Code2 className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={profile.socials.email.url}
               aria-label="Send email"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-secondary-text transition-colors hover:border-accent/40 hover:text-foreground"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-xs font-medium text-secondary-text transition-colors hover:border-accent-border hover:text-accent"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Email</span>
@@ -97,10 +85,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-text sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono">
+          <p>
             &copy; {year} {profile.fullName}. Built with Next.js App Router &amp; Tailwind CSS.
           </p>
-          <p className="font-mono">Bengaluru, India · UTC+05:30</p>
+          <p>Bengaluru, India</p>
         </div>
       </div>
     </footer>

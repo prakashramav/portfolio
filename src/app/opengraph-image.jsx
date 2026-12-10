@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Prakash Ramavath | Software & Agentic AI Engineer";
+export const alt = "Prakash Ramavath | Full-Stack Developer & Applied AI Builder";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,11 +17,11 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#09090B",
+          backgroundColor: "#14101C",
           padding: "72px",
           fontFamily: "sans-serif",
-          color: "#FAFAFA",
-          border: "1px solid #27272A",
+          color: "#F7F1FF",
+          border: "1px solid #2F2642",
         }}
       >
         <div
@@ -37,29 +37,21 @@ export default async function Image() {
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              padding: "8px 16px",
-              backgroundColor: "#111113",
-              border: "1px solid #27272A",
+              padding: "8px 18px",
+              backgroundColor: "#1B1626",
+              border: "1px solid #2F2642",
               borderRadius: "9999px",
               fontSize: "16px",
-              color: "#A1A1AA",
+              color: "#C5B8DD",
             }}
           >
-            <div
-              style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "9999px",
-                backgroundColor: "#22C55E",
-              }}
-            />
-            OPEN TO INTERNSHIPS &amp; ENGINEERING OPPORTUNITIES
+            B.Tech CSE (AI/ML) · Polaris School of Technology · Class of 2028
           </div>
           <div
             style={{
               fontSize: "18px",
               fontWeight: 700,
-              color: "#818CF8",
+              color: "#C7A8FF",
             }}
           >
             arjun-prakash.vercel.app
@@ -69,24 +61,24 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "68px",
+              fontSize: "64px",
               fontWeight: 700,
               letterSpacing: "-0.03em",
-              lineHeight: 1.05,
-              color: "#FAFAFA",
+              lineHeight: 1.06,
+              color: "#F7F1FF",
             }}
           >
-            Prakash Ramavath
+            Full-stack developer. Applied AI builder.
           </div>
           <div
             style={{
               fontSize: "28px",
-              color: "#A1A1AA",
+              color: "#C5B8DD",
               maxWidth: "960px",
               lineHeight: 1.4,
             }}
           >
-            Software &amp; Agentic AI Engineer · B.Tech CSE (AI &amp; ML), Polaris School of Technology
+            Prakash Ramavath — Nine interactive full-stack, applied AI, agentic, and frontend engineering projects.
           </div>
         </div>
 
@@ -96,19 +88,19 @@ export default async function Image() {
             alignItems: "center",
             gap: "12px",
             width: "100%",
-            borderTop: "1px solid #27272A",
+            borderTop: "1px solid #2F2642",
             paddingTop: "28px",
           }}
         >
-          {["LangGraph", "MCP", "FastAPI", "Next.js", "Docker", "PostgreSQL"].map((tech) => (
+          {["Next.js", "FastAPI", "LangGraph", "Express", "PostgreSQL", "MongoDB"].map((tech) => (
             <div
               key={tech}
               style={{
                 padding: "8px 16px",
-                backgroundColor: "#111113",
-                border: "1px solid #27272A",
-                borderRadius: "8px",
-                color: "#FAFAFA",
+                backgroundColor: "#1B1626",
+                border: "1px solid #2F2642",
+                borderRadius: "10px",
+                color: "#F7F1FF",
                 fontSize: "16px",
                 fontWeight: 500,
               }}

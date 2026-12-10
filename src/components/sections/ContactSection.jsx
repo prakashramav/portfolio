@@ -3,16 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowUpRight,
   Check,
+  Code2,
   Copy,
+  FileText,
   Github,
   Linkedin,
   Mail,
 } from "lucide-react";
 import { profile } from "@/data/profile";
-import Reveal from "@/components/animations/Reveal";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -27,55 +27,80 @@ export default function ContactSection() {
     }
   };
 
+  const socialItems = [
+    {
+      label: "GitHub",
+      handle: profile.socials.github.handle,
+      url: profile.socials.github.url,
+      icon: Github,
+    },
+    {
+      label: "LinkedIn",
+      handle: `/${profile.socials.linkedin.handle}`,
+      url: profile.socials.linkedin.url,
+      icon: Linkedin,
+    },
+    {
+      label: "LeetCode",
+      handle: profile.socials.leetcode.handle,
+      url: profile.socials.leetcode.url,
+      icon: Code2,
+    },
+    {
+      label: "CodeChef",
+      handle: profile.socials.codechef.handle,
+      url: profile.socials.codechef.url,
+      icon: Code2,
+    },
+    {
+      label: "GeeksforGeeks",
+      handle: profile.socials.geeksforgeeks.handle,
+      url: profile.socials.geeksforgeeks.url,
+      icon: Code2,
+    },
+  ];
+
   return (
-    <section id="contact" className="bg-surface py-20 sm:py-28">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <Reveal>
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+    <section id="contact" className="bg-background py-16 sm:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="soft-card rounded-3xl p-6 sm:p-10">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 lg:col-span-7">
-              <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
-                Get In Touch
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+                Contact
               </p>
-
               <h2
-                className="mt-3 font-heading font-semibold tracking-[-0.03em] text-foreground leading-[1.06]"
-                style={{ fontSize: "clamp(2.15rem, 4vw, 3.5rem)" }}
+                className="mt-2 font-heading font-bold tracking-[-0.025em] text-foreground leading-[1.1]"
+                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
               >
-                Let&apos;s build something meaningful.
+                Let&apos;s build something together.
               </h2>
-
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-secondary-text sm:text-lg">
-                I&apos;m open to software engineering internships, AI engineering opportunities, and interesting collaborations.
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-secondary-text sm:text-base">
+                Open to software engineering and applied AI internships, engineering collaborations, and full-stack product builds.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href={profile.socials.email.url}
-                  className="inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Send Email</span>
+                  <span>Send email</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-elevated"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-surface-elevated px-4 py-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-accent-border hover:text-accent"
                 >
                   {copied ? (
                     <>
-                      <Check
-                        className="h-3.5 w-3.5 text-success"
-                        aria-hidden="true"
-                      />
-                      <span>Copied!</span>
+                      <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                      <span>Copied email</span>
                     </>
                   ) : (
                     <>
-                      <Copy
-                        className="h-3.5 w-3.5 text-muted-text"
-                        aria-hidden="true"
-                      />
+                      <Copy className="h-3.5 w-3.5 text-muted-text" aria-hidden="true" />
                       <span>{profile.email}</span>
                     </>
                   )}
@@ -83,10 +108,10 @@ export default function ContactSection() {
 
                 <Link
                   href="/resume"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-elevated"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent-border hover:text-accent"
                 >
-                  <span>Resume</span>
-                  <ArrowDown className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span>Résumé</span>
                 </Link>
               </div>
 
@@ -95,59 +120,31 @@ export default function ContactSection() {
               </span>
             </div>
 
-            <div className="min-w-0 divide-y divide-border border-y border-border lg:col-span-5">
-              <a
-                href={profile.socials.linkedin.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between py-4 text-sm text-foreground transition-colors hover:text-accent"
-              >
-                <span className="inline-flex shrink-0 items-center gap-3">
-                  <Linkedin className="h-4 w-4 text-accent" aria-hidden="true" />
-                  <span className="font-medium">LinkedIn</span>
-                </span>
-                <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-text group-hover:text-foreground">
-                  <span className="truncate">/{profile.socials.linkedin.handle}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </span>
-              </a>
-
-              <a
-                href={profile.socials.github.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between py-4 text-sm text-foreground transition-colors hover:text-accent"
-              >
-                <span className="inline-flex shrink-0 items-center gap-3">
-                  <Github className="h-4 w-4 text-accent" aria-hidden="true" />
-                  <span className="font-medium">GitHub</span>
-                </span>
-                <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-text group-hover:text-foreground">
-                  <span className="truncate">{profile.socials.github.handle}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </span>
-              </a>
-
-              <a
-                href={profile.socials.leetcode.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between py-4 text-sm text-foreground transition-colors hover:text-accent"
-              >
-                <span className="inline-flex shrink-0 items-center gap-3">
-                  <span className="w-4 text-center font-mono text-xs font-bold text-accent">
-                    LC
-                  </span>
-                  <span className="font-medium">LeetCode</span>
-                </span>
-                <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-text group-hover:text-foreground">
-                  <span className="truncate">{profile.socials.leetcode.handle}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </span>
-              </a>
+            <div className="min-w-0 divide-y divide-border rounded-2xl border border-border bg-background/60 px-5 lg:col-span-5">
+              {socialItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-h-[48px] items-center justify-between gap-3 py-3.5 text-sm text-foreground transition-colors hover:text-accent"
+                  >
+                    <span className="inline-flex shrink-0 items-center gap-3">
+                      <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
+                      <span className="font-medium">{item.label}</span>
+                    </span>
+                    <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted-text group-hover:text-accent">
+                      <span className="truncate">{item.handle}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
