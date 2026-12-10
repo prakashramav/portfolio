@@ -1,13 +1,19 @@
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
 
-const geistSans = Geist({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -20,24 +26,23 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: {
-    default: `${profile.fullName} | Software & Agentic AI Engineer`,
+    default: `${profile.fullName} | Full-Stack Developer & Applied AI Builder`,
     template: `%s | ${profile.fullName}`,
   },
   description:
-    "Portfolio of Prakash Ramavath — 3rd-year Computer Science (AI & ML) undergraduate at Polaris School of Technology building governed multi-agent AI systems (LangGraph, MCP), FastAPI backends, and full-stack Next.js platforms.",
+    "Portfolio of Prakash Ramavath — B.Tech CSE (AI/ML) student at Polaris School of Technology (Class of 2028) building full-stack web platforms and governed applied AI workflows.",
   keywords: [
     "Prakash Ramavath",
-    "Software Engineering Intern",
-    "Agentic AI Engineer",
-    "Full Stack Engineer",
+    "Full-Stack Developer",
+    "Applied AI Builder",
+    "Agentic AI",
     "LangGraph",
     "Model Context Protocol",
-    "MCP",
-    "FastAPI",
     "Next.js",
-    "Python",
-    "Docker",
+    "FastAPI",
+    "Express",
     "PostgreSQL",
+    "MongoDB",
     "Polaris School of Technology",
   ],
   authors: [{ name: profile.fullName, url: profile.socials.github.url }],
@@ -49,16 +54,16 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     url: profile.siteUrl,
-    title: `${profile.fullName} | Software & Agentic AI Engineer`,
+    title: `${profile.fullName} | Full-Stack Developer & Applied AI Builder`,
     description:
-      "8 end-to-end systems spanning governed LangGraph multi-agent platforms, Docker-sandboxed AI engineering workflows, and full-stack Next.js applications.",
+      "Nine interactive engineering projects across full-stack web systems, governed multi-agent AI workflows, and frontend problem solving.",
     siteName: `${profile.fullName} Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.fullName} | Software & Agentic AI Engineer`,
+    title: `${profile.fullName} | Full-Stack Developer & Applied AI Builder`,
     description:
-      "CS (AI & ML) undergraduate building multi-agent AI systems, FastAPI backends, and Next.js web applications.",
+      "B.Tech CSE (AI/ML) student at Polaris School of Technology building full-stack applications and governed AI workflows.",
   },
   robots: {
     index: true,
@@ -97,17 +102,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body
-        className={`${geistSans.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+        className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-foreground"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-accent-foreground"
           >
             Skip to main content
           </a>

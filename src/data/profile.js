@@ -3,14 +3,13 @@ export const profile = {
   preferredName: "Prakash",
   monogram: "PR",
   siteUrl: "https://arjun-prakash.vercel.app",
-  availability: "OPEN TO INTERNSHIPS & ENGINEERING OPPORTUNITIES",
-  roleLine: "Software Engineer & Agentic AI Engineer",
-  heroHeadline: "Hi, I'm Prakash.",
-  heroSubheadline: "Software & Agentic AI Engineer.",
+  roleLine: "Full-stack developer. Applied AI builder.",
+  heroHeadline: "Full-stack developer. Applied AI builder.",
   heroDescription:
-    "I build intelligent software, governed multi-agent AI workflows, scalable backend APIs, and modern full-stack web applications.",
+    "I design and ship end-to-end web applications with Next.js, Node.js/Express, and FastAPI alongside governed LangGraph multi-agent workflows, deterministic guardrails, and relational or document data layers.",
+  educationShort: "B.Tech CSE (AI/ML), Polaris School of Technology · Class of 2028",
   educationLine:
-    "B.Tech CSE (AI & ML), 3rd-Year Undergraduate · Polaris School of Technology, Bengaluru",
+    "B.Tech CSE (AI/ML), Polaris School of Technology, graduating in 2028",
   email: "ramavathprakash83@gmail.com",
   location: "Bengaluru, India",
   socials: {
@@ -47,90 +46,29 @@ export const profile = {
   },
   about: {
     eyebrow: "About",
-    title: "Building reliable AI systems and full-stack software from first principles.",
+    title: "Engineering full-stack systems and governed AI workflows from first principles.",
     paragraphs: [
-      "I'm Prakash Ramavath, a third-year Computer Science undergraduate specializing in AI & ML at Polaris School of Technology in Bengaluru. My work sits at the intersection of full-stack web engineering and agentic AI systems.",
-      "Instead of stopping at single-turn prompt wrappers, I focus on the engineering infrastructure that makes LLM workflows predictable and auditable: stateful LangGraph orchestration, Model Context Protocol (MCP) tool servers, role-based access control, isolated Docker execution sandboxes, and automated test suites.",
-      "Across full-stack applications and backend services, I build end-to-end systems using Python, FastAPI, TypeScript, Next.js, Node.js, PostgreSQL, and MongoDB—while practicing data structures and algorithms regularly in Java.",
+      "I'm Prakash Ramavath, a B.Tech CSE (AI/ML) undergraduate at Polaris School of Technology in Bengaluru, graduating in 2028. My work bridges modern full-stack web engineering with applied and agentic AI systems.",
+      "Across nine open-source projects, I focus on what makes software reliable beyond a single prompt: explicit state machines with LangGraph, role-based access control and human-in-the-loop approval gates, isolated Docker execution sandboxes, and clean REST/SSE backends in FastAPI and Express.",
+      "On the web and data side, I build responsive Next.js and React interfaces backed by PostgreSQL, MongoDB, Prisma, and Mongoose—paired with deterministic validation schemas and transparent fallback paths when external model APIs fail.",
     ],
-    principles: [
+    facts: [
       {
-        title: "Governed Autonomy",
-        detail:
-          "Least-privilege tool routing, prompt-injection defense, RBAC matrices, and human-in-the-loop approval gates before sensitive mutations.",
-      },
-      {
-        title: "Isolated Verification",
-        detail:
-          "Ephemeral Docker sandboxes, bounded self-healing test retries, schema validation with Pydantic/Zod, and cryptographic audit logs.",
-      },
-      {
-        title: "End-to-End Delivery",
-        detail:
-          "Connecting responsive Next.js interfaces via streaming SSE and REST APIs to clean relational and document data models.",
-      },
-    ],
-    currentFocus: [
-      {
-        label: "Primary Focus",
-        value: "Multi-agent orchestration (LangGraph), MCP tool governance, and hybrid RAG systems",
+        label: "Education",
+        value: "B.Tech CSE (AI/ML), Polaris School of Technology · Graduating 2028",
       },
       {
         label: "Full-Stack Stack",
-        value: "Next.js App Router, React, FastAPI, Node.js / Express, PostgreSQL & MongoDB",
+        value: "Next.js App Router, React, Express.js, FastAPI, PostgreSQL & MongoDB",
       },
       {
-        label: "Seeking",
-        value: "Software Engineering & AI Systems Internships (Remote or Relocation)",
+        label: "Applied & Agentic AI",
+        value: "LangGraph StateGraph, Model Context Protocol (MCP), Gemini API, RAG & Docker Sandboxes",
+      },
+      {
+        label: "Location & Availability",
+        value: "Bengaluru, India · Open to SWE & Applied AI internships",
       },
     ],
   },
-  education: [
-    {
-      period: "2024 — Present · 3rd-Year Undergraduate",
-      title: "B.Tech in Computer Science Engineering (AI & ML Specialization)",
-      organization: "Polaris School of Technology",
-      location: "Bengaluru, India",
-      description:
-        "Focusing on core computer science foundations alongside applied artificial intelligence, distributed backend design, and modern full-stack software development.",
-      highlights: [
-        "Core CS coursework: Data Structures & Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and System Design",
-        "Consistent algorithmic practice in Java across LeetCode (143+ solved in snapshot) and CodeChef",
-      ],
-    },
-    {
-      period: "2026 · Independent Systems Engineering",
-      title: "Multi-Agent AI & Full-Stack Systems Builder",
-      organization: "Open-Source Portfolio & GitHub (@prakashramav)",
-      location: "120+ Public Repositories",
-      description:
-        "Progressed from MERN and Next.js full-stack web applications to architecting multi-agent LangGraph systems with FastAPI, MCP servers, pgvector RAG, and Docker sandboxes.",
-      highlights: [
-        "Built and deployed 8 full-stack and agentic AI applications with live Vercel deployments and public GitHub repositories",
-        "Authored automated test and evaluation suites including 49 tests + 20-scenario golden benchmark in ResolveAI and 33 tests in DeepResearch Agent",
-      ],
-    },
-  ],
-  verifiedAchievements: [
-    {
-      metric: "49 / 49",
-      label: "Automated Tests & 20-Scenario Benchmark",
-      source: "ResolveAI verification suite across guardrails, IDOR checks, and supervisor handoffs",
-    },
-    {
-      metric: "33",
-      label: "Automated Pipeline Tests",
-      source: "DeepResearch Agent unit & integration tests across 8 research stages",
-    },
-    {
-      metric: "150+",
-      label: "DSA Problems Solved",
-      source: "Solved across LeetCode (@ArjunRathod01) and CodeChef with Java as primary language",
-    },
-    {
-      metric: "8",
-      label: "Deployed End-to-End Systems",
-      source: "4 multi-agent FastAPI/LangGraph architectures and 4 full-stack Next.js/MERN platforms",
-    },
-  ],
 };

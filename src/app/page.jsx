@@ -1,20 +1,21 @@
 import Hero from "@/components/sections/Hero";
-import FeaturedProjects from "@/components/sections/FeaturedProjects";
-import EngineeringExpertise from "@/components/sections/EngineeringExpertise";
+import SelectedWorkSection from "@/components/projects/SelectedWorkSection";
 import AboutSection from "@/components/sections/AboutSection";
-import EducationTimeline from "@/components/sections/EducationTimeline";
-import CodingActivity from "@/components/sections/CodingActivity";
 import ContactSection from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedProjects />
-      <EngineeringExpertise />
+      <section
+        id="projects"
+        className="border-b border-border bg-background py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <SelectedWorkSection />
+        </div>
+      </section>
       <AboutSection />
-      <EducationTimeline />
-      <CodingActivity />
       <ContactSection />
     </>
   );

@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, Scale, Wrench, AlertCircle } from "lucide-react";
 import {
   projects,
   getProjectBySlug,
   getAdjacentProjects,
 } from "@/data/projects";
 import { profile } from "@/data/profile";
-import BrowserFrame from "@/components/projects/BrowserFrame";
 import ArchitectureDiagram from "@/components/projects/ArchitectureDiagram";
+import ProjectLinks from "@/components/projects/ProjectLinks";
+import ProjectWorkflowPreview from "@/components/projects/previews/ProjectWorkflowPreview";
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -26,27 +27,18 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${project.name} — Case Study`,
-    description: `${project.tagline} ${project.shortDescription}`,
+    description: `${project.subtitle}. ${project.shortDescription}`,
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
     openGraph: {
       title: `${project.name} | ${profile.fullName}`,
-      description: project.tagline,
+      description: project.shortDescription,
       url: `${profile.siteUrl}/projects/${project.slug}`,
       type: "article",
     },
   };
 }
-
-const sectionAnchors = [
-  { id: "overview", label: "01. Overview" },
-  { id: "problem-solution", label: "02. Problem & Solution" },
-  { id: "features", label: "03. Key Features" },
-  { id: "architecture", label: "04. System Architecture" },
-  { id: "implementation", label: "05. Implementation" },
-  { id: "retrospective", label: "06. Trade-offs & Roadmap" },
-];
 
 export default async function ProjectCaseStudyPage({ params }) {
   const { slug } = await params;
@@ -76,427 +68,200 @@ export default async function ProjectCaseStudyPage({ params }) {
 
   return (
     <article className="bg-background py-12 sm:py-20">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        {/* Top Bar */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-medium text-secondary-text transition-colors hover:text-foreground"
+            href="/#projects"
+            className="inline-flex items-center gap-2 text-sm font-medium text-secondary-text transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to All Projects</span>
+            <span>Back to Selected work</span>
           </Link>
 
-          <span className="inline-flex items-center gap-2 font-mono text-xs text-secondary-text">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-            <span>{project.status}</span>
+          <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-semibold text-accent">
+            {project.number} · {project.categoryLabel}
           </span>
         </div>
 
-        {/* Project Hero */}
-        <header className="border-b border-border pb-12 sm:pb-16">
-          <div className="flex items-center gap-2.5 font-mono text-xs">
-            <span className="font-semibold text-accent">{project.number}</span>
-            <span className="text-muted-text" aria-hidden="true">
-              /
-            </span>
-            <span className="uppercase tracking-wider text-muted-text">
-              {project.categoryLabel}
-            </span>
-          </div>
+        {/* Hero Header Card */}
+        <header className="soft-card mt-6 rounded-3xl p-6 sm:p-9">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            <div className="min-w-0 space-y-5 lg:col-span-6">
+              <div>
+                <h1
+                  className="font-heading font-bold tracking-[-0.03em] text-foreground leading-[1.08]"
+                  style={{ fontSize: "clamp(2rem, 4vw, 3.25rem)" }}
+                >
+                  {project.name}
+                </h1>
+                <p className="mt-2 text-base font-medium text-accent sm:text-lg">
+                  {project.subtitle}
+                </p>
+              </div>
 
-          <h1
-            className="mt-3 font-heading font-semibold tracking-[-0.03em] text-foreground leading-[1.06]"
-            style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
-          >
-            {project.name}
-          </h1>
-          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-secondary-text sm:text-xl">
-            {project.subtitle} &mdash; {project.tagline}
-          </p>
+              <p className="text-sm leading-relaxed text-secondary-text sm:text-base">
+                {project.shortDescription}
+              </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs text-secondary-text">
-            {project.stack.map((tech, idx) => (
-              <span key={tech} className="inline-flex items-center gap-2.5">
-                <span>{tech}</span>
-                {idx < project.stack.length - 1 && (
-                  <span className="text-border" aria-hidden="true">
-                    /
-                  </span>
-                )}
-              </span>
-            ))}
-          </div>
+              <ul
+                className="flex flex-wrap gap-1.5"
+                aria-label={`${project.name} verified technologies`}
+              >
+                {project.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-lg border border-border bg-surface-elevated/70 px-2.5 py-1 font-mono text-xs text-secondary-text"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={project.links.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
-            >
-              <span>Open Live Demo</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+              <ProjectLinks project={project} showCaseStudy={false} />
+            </div>
 
-            <a
-              href={project.links.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-elevated"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              <span>View Source on GitHub</span>
-            </a>
-          </div>
-
-          <div className="mt-10">
-            <BrowserFrame
-              image={project.image}
-              alt={project.imageAlt}
-              demoUrl={project.links.demo}
-              projectName={project.name}
-              screenshotNote={project.screenshotNote}
-              priority
-              sizes="(max-width: 1280px) 100vw, 1216px"
-            />
+            <div className="min-w-0 lg:col-span-6">
+              <ProjectWorkflowPreview
+                previewType={project.previewType}
+                previewTitle={project.previewTitle}
+              />
+            </div>
           </div>
         </header>
 
-        {/* Sticky Index Rail + Editorial Case Study Body */}
-        <div className="grid gap-12 pt-12 lg:grid-cols-12 lg:pt-16">
-          <aside className="hidden lg:col-span-3 lg:block">
-            <nav
-              aria-label="Case study sections"
-              className="sticky top-24 space-y-1 border-l border-border pl-4"
-            >
-              <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-text">
-                Documentation Index
-              </p>
-              {sectionAnchors.map((sec) => (
-                <a
-                  key={sec.id}
-                  href={`#${sec.id}`}
-                  className="block py-1.5 font-mono text-xs text-secondary-text transition-colors hover:text-accent"
+        {/* Core Case Study Sections: Problem, Implementation, System Flow, Concrete Trade-off */}
+        <div className="mt-10 space-y-8">
+          {/* 1. Problem */}
+          <section className="soft-card rounded-2xl p-6 sm:p-8">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              <AlertCircle className="h-4 w-4" aria-hidden="true" />
+              <span>01 · The Problem</span>
+            </div>
+            <h2 className="mt-2 font-heading text-xl font-bold text-foreground sm:text-2xl">
+              What breaks without dedicated engineering boundaries
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-secondary-text sm:text-base">
+              {caseStudy.problem}
+            </p>
+          </section>
+
+          {/* 2. My Implementation */}
+          <section className="soft-card rounded-2xl p-6 sm:p-8">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              <Wrench className="h-4 w-4" aria-hidden="true" />
+              <span>02 · My Implementation</span>
+            </div>
+            <h2 className="mt-2 font-heading text-xl font-bold text-foreground sm:text-2xl">
+              Source-verified modules &amp; runtime behavior
+            </h2>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {caseStudy.implementation.map((item) => (
+                <div
+                  key={item.area}
+                  className="rounded-xl border border-border bg-background/75 p-4 sm:p-5"
                 >
-                  {sec.label}
-                </a>
+                  <h3 className="font-heading text-base font-semibold text-foreground">
+                    {item.area}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-secondary-text sm:text-sm">
+                    {item.detail}
+                  </p>
+                </div>
               ))}
-            </nav>
-          </aside>
+            </div>
+          </section>
 
-          <div className="min-w-0 space-y-14 lg:col-span-9">
-            {/* 01. Overview */}
-            <section id="overview" className="scroll-mt-24">
-              <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Project Overview
-              </h2>
+          {/* 3. System Flow */}
+          <section>
+            <div className="mb-3 px-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              03 · System Flow
+            </div>
+            <ArchitectureDiagram
+              systemFlow={caseStudy.systemFlow}
+              projectName={project.name}
+            />
+          </section>
 
-              <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
-                <div className="bg-surface p-5 sm:p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    What It Does
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-secondary-text">
-                    {caseStudy.overview.what}
-                  </p>
-                </div>
+          {/* 4. Concrete Engineering Trade-off */}
+          <section className="soft-card rounded-2xl p-6 sm:p-8">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              <Scale className="h-4 w-4" aria-hidden="true" />
+              <span>04 · Engineering Trade-off</span>
+            </div>
+            <h2 className="mt-2 font-heading text-xl font-bold text-foreground sm:text-2xl">
+              {caseStudy.tradeoff.title}
+            </h2>
 
-                <div className="bg-surface p-5 sm:p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Target Users
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-secondary-text">
-                    {caseStudy.overview.whoFor}
-                  </p>
-                </div>
-
-                <div className="bg-surface p-5 sm:p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Why It Was Built
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-secondary-text">
-                    {caseStudy.overview.whyBuilt}
-                  </p>
-                </div>
-
-                <div className="bg-surface p-5 sm:p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Technical Distinction
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-secondary-text">
-                    {caseStudy.overview.interesting}
-                  </p>
-                </div>
+            <div className="mt-5 grid gap-4 md:grid-cols-3">
+              <div className="rounded-xl border border-border bg-background/75 p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                  Decision
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-secondary-text sm:text-sm">
+                  {caseStudy.tradeoff.decision}
+                </p>
               </div>
-            </section>
-
-            {/* 02. Problem & Solution */}
-            <section
-              id="problem-solution"
-              className="scroll-mt-24 border-t border-border pt-12"
-            >
-              <div className="grid gap-10 md:grid-cols-2">
-                <div className="border-l-2 border-border pl-5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-text">
-                    Problem Statement
-                  </p>
-                  <h2 className="mt-2 font-heading text-xl font-semibold text-foreground sm:text-2xl">
-                    Why Existing Approaches Break Down
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-secondary-text sm:text-base">
-                    {caseStudy.problem}
-                  </p>
-                </div>
-
-                <div className="border-l-2 border-accent pl-5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Engineering Solution
-                  </p>
-                  <h2 className="mt-2 font-heading text-xl font-semibold text-foreground sm:text-2xl">
-                    System Design &amp; Execution
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-secondary-text sm:text-base">
-                    {caseStudy.solution}
-                  </p>
-                </div>
+              <div className="rounded-xl border border-border bg-background/75 p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-success">
+                  Why it helps
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-secondary-text sm:text-sm">
+                  {caseStudy.tradeoff.rationale}
+                </p>
               </div>
-            </section>
-
-            {/* 03. Key Features */}
-            <section
-              id="features"
-              className="scroll-mt-24 border-t border-border pt-12"
-            >
-              <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Key Features
-              </h2>
-
-              <div className="mt-6 divide-y divide-border border-y border-border">
-                {caseStudy.features.map((feat) => (
-                  <div
-                    key={feat.title}
-                    className="grid gap-3 py-5 sm:grid-cols-12 sm:gap-6"
-                  >
-                    <div className="flex items-start gap-2.5 sm:col-span-5">
-                      <Check
-                        className="mt-1 h-4 w-4 shrink-0 text-accent"
-                        aria-hidden="true"
-                      />
-                      <h3 className="font-heading text-base font-semibold text-foreground">
-                        {feat.title}
-                      </h3>
-                    </div>
-                    <p className="text-sm leading-relaxed text-secondary-text sm:col-span-7">
-                      {feat.detail}
-                    </p>
-                  </div>
-                ))}
+              <div className="rounded-xl border border-border bg-background/75 p-4">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-warning">
+                  Known downside
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-secondary-text sm:text-sm">
+                  {caseStudy.tradeoff.downside}
+                </p>
               </div>
-            </section>
-
-            {/* 04. System Architecture */}
-            <section
-              id="architecture"
-              className="scroll-mt-24 border-t border-border pt-12"
-            >
-              <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                System Architecture
-              </h2>
-              <p className="mt-2 text-sm text-secondary-text sm:text-base">
-                Component layout reflecting the actual services, orchestration boundaries, and data stores implemented in this repository.
-              </p>
-
-              <div className="mt-6">
-                <ArchitectureDiagram
-                  architecture={caseStudy.architecture}
-                  projectName={project.name}
-                />
-              </div>
-            </section>
-
-            {/* 05. Technical Implementation */}
-            <section
-              id="implementation"
-              className="scroll-mt-24 border-t border-border pt-12"
-            >
-              <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Technical Implementation
-              </h2>
-
-              <div className="mt-6 divide-y divide-border border-y border-border">
-                {caseStudy.implementation.map((item) => (
-                  <div
-                    key={item.area}
-                    className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-6"
-                  >
-                    <div className="font-mono text-xs font-semibold uppercase tracking-wider text-accent sm:col-span-4 sm:pt-0.5">
-                      {item.area}
-                    </div>
-                    <p className="text-sm leading-relaxed text-secondary-text sm:col-span-8">
-                      {item.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* 06. Challenges, Trade-offs, Learnings, Future */}
-            <section
-              id="retrospective"
-              className="scroll-mt-24 border-t border-border pt-12"
-            >
-              <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Challenges, Trade-offs &amp; Learnings
-              </h2>
-
-              <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
-                <div className="bg-surface p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Engineering Challenges
-                  </h3>
-                  <ul className="mt-4 space-y-3">
-                    {caseStudy.challenges.map((c) => (
-                      <li
-                        key={c}
-                        className="text-sm leading-relaxed text-secondary-text"
-                      >
-                        &bull; {c}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="bg-surface p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Solutions &amp; Trade-offs
-                  </h3>
-                  <ul className="mt-4 space-y-3">
-                    {caseStudy.tradeoffs.map((t) => (
-                      <li
-                        key={t}
-                        className="text-sm leading-relaxed text-secondary-text"
-                      >
-                        &bull; {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="bg-surface p-6">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                    Key Learnings
-                  </h3>
-                  <ul className="mt-4 space-y-3">
-                    {caseStudy.learnings.map((l) => (
-                      <li
-                        key={l}
-                        className="text-sm leading-relaxed text-secondary-text"
-                      >
-                        &bull; {l}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="bg-surface p-6">
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                      Planned Improvements
-                    </h3>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-text">
-                      Roadmap
-                    </span>
-                  </div>
-                  <ul className="mt-4 space-y-3">
-                    {caseStudy.futureImprovements.map((f) => (
-                      <li
-                        key={f}
-                        className="text-sm leading-relaxed text-secondary-text"
-                      >
-                        &bull; {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </section>
-          </div>
+            </div>
+          </section>
         </div>
 
-        {/* Bottom Navigation */}
+        {/* Bottom Prev/Next Navigation */}
         <nav
           aria-label="Case study pagination"
-          className="mt-16 border-t border-border pt-10"
+          className="mt-12 grid gap-4 sm:grid-cols-2"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-8">
+          {prev && (
             <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-sm font-medium text-secondary-text transition-colors hover:text-foreground"
+              href={`/projects/${prev.slug}`}
+              className="soft-card group rounded-2xl p-5 transition-colors hover:border-accent-border"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>All Projects</span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-text">
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Previous project</span>
+              </span>
+              <div className="mt-1.5 font-heading text-lg font-bold text-foreground transition-colors group-hover:text-accent">
+                {prev.name}
+              </div>
+              <div className="mt-0.5 text-xs text-secondary-text">
+                {prev.categoryLabel}
+              </div>
             </Link>
+          )}
 
-            <div className="flex items-center gap-3">
-              <a
-                href={project.links.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-medium text-secondary-text transition-colors hover:text-foreground"
-              >
-                <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={project.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-3.5 py-2 text-xs font-medium text-background transition-opacity hover:opacity-90"
-              >
-                <span>Live Demo</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
-            {prev && (
-              <Link
-                href={`/projects/${prev.slug}`}
-                className="group bg-surface p-5 transition-colors hover:bg-surface-elevated/60 sm:p-6"
-              >
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-text">
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Previous Project</span>
-                </span>
-                <div className="mt-1.5 font-heading text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
-                  {prev.name}
-                </div>
-                <div className="mt-0.5 text-xs text-secondary-text">
-                  {prev.categoryLabel}
-                </div>
-              </Link>
-            )}
-
-            {next && (
-              <Link
-                href={`/projects/${next.slug}`}
-                className="group bg-surface p-5 text-left transition-colors hover:bg-surface-elevated/60 sm:p-6 sm:text-right"
-              >
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-text sm:justify-end">
-                  <span>Next Project</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <div className="mt-1.5 font-heading text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
-                  {next.name}
-                </div>
-                <div className="mt-0.5 text-xs text-secondary-text">
-                  {next.categoryLabel}
-                </div>
-              </Link>
-            )}
-          </div>
+          {next && (
+            <Link
+              href={`/projects/${next.slug}`}
+              className="soft-card group rounded-2xl p-5 text-left transition-colors hover:border-accent-border sm:text-right"
+            >
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-text sm:justify-end">
+                <span>Next project</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <div className="mt-1.5 font-heading text-lg font-bold text-foreground transition-colors group-hover:text-accent">
+                {next.name}
+              </div>
+              <div className="mt-0.5 text-xs text-secondary-text">
+                {next.categoryLabel}
+              </div>
+            </Link>
+          )}
         </nav>
       </div>
 
